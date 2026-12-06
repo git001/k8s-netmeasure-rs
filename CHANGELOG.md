@@ -127,6 +127,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `pin-project-lite` 0.2.17 → 0.2.19 in `Cargo.lock` (transitive via tokio, hyper,
+  tracing): 0.2.17 was yanked, and `cargo audit --deny warnings` failed the `audit`
+  gate.
+
 - `run --output` accepts an existing directory and then names the file
   `<path>-<node>-<UTC start>-<run_id>.json`; an existing file is never overwritten
   (exit 3). On a cluster a reused file name had silently replaced an earlier
