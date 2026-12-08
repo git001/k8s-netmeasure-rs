@@ -326,3 +326,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   commands.
 - Binaries are built with `cargo auditable`, so SBOM generation and the image scan
   see the Rust dependencies.
+
+### Security
+
+- `serde_json` 1.0.154 → 1.0.157 (minimum in the workspace `Cargo.toml` raised to
+  1.0.157): RUSTSEC-2026-0650 (parsing a `Value` from untrusted input can overflow
+  the stack), RUSTSEC-2026-0649 (`RawValue` from a map skips validation) and
+  RUSTSEC-2026-0659 (non-UTF-8 error message for a `bool` map key). `run` parses
+  JSON from the targets' control ports and `report` reads result files.
