@@ -46,7 +46,7 @@ tracing = { version = "0.1.44", default-features = false, features = ["std"] }
 tracing-subscriber = { version = "0.3.23", features = ["json"] }
 assert_cmd = "2.2.2"
 jiff = { version = "0.2.43", default-features = false, features = ["std"] }
-serde_json = { version = "1.0.154", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 syn = { version = "3.0.10", features = ["full"] }
 proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 
