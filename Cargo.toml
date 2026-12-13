@@ -41,7 +41,7 @@ ulid = "3.0.0"
 rand = { version = "0.10.3", default-features = false }
 rand_chacha = "0.10.0"
 socket2 = { version = "0.6.5", features = ["all"] }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 tracing = { version = "0.1.44", default-features = false, features = ["std"] }
 tracing-subscriber = { version = "0.3.23", features = ["json"] }
 assert_cmd = "2.2.2"
