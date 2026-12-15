@@ -171,6 +171,38 @@ deploy/examples/mesh/mesh.sh deploy
 deploy/examples/mesh/mesh.sh series before 5
 ```
 
+## Where the time goes: packet captures
+
+`run` tells how long a connect takes, not where the time is spent. For that,
+[`deploy/examples/capture/capture.sh`](../../deploy/examples/capture/README.md)
+captures on several nodes at once while a mesh round runs on them. It assumes
+OVN-Kubernetes as the cluster network (`br-ex`, `br-int`, Geneve). It captures the
+NIC (the VF if there is one), the uplink, `br-ex` and the pod side, and records each
+node's NIC settings and counters and the OVS and OVN view. `pcap_slowest.py` then
+times every connect at both ends:
+
+- A: SYN → SYN-ACK at the source NIC;
+- B: the same at the destination NIC;
+- A − B: the time spent outside both nodes. For VMs that is the hypervisors and the
+  fabric.
+
+A and B each come from a single file, so the nodes' clocks need not be synchronised.
+The script also lists the slowest connects with their tuple and timestamp, which is
+what a platform provider asks for in a support case.
+
+![Capture points](diagrams/capture-points.svg)
+
+```sh
+export NODES=node-a,node-b TOLERATIONS='[…]'
+deploy/examples/mesh/mesh.sh deploy
+deploy/examples/capture/capture.sh run 300      # then, in a second terminal:
+deploy/examples/mesh/mesh.sh series pcap 1
+python3 -I deploy/examples/capture/pcap_slowest.py ./capture-<UTC> --csv slow.csv
+```
+
+The capture pods are privileged and mount the node's root filesystem; they exist only
+while the script runs.
+
 ## Overlay with a node listener
 
 For overlay measurements run two `listen` on every node involved: one with

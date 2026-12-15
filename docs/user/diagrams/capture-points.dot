@@ -1,0 +1,85 @@
+// Capture points of deploy/examples/capture: underlay and overlay side by side, both
+// leave the source node through br-ex and the NIC. A and B are SYN -> SYN-ACK times
+// at the NIC of the source and the destination node; A - B is outside both nodes.
+digraph capture_points {
+  graph [rankdir=TB, newrank=true, fontname="Helvetica", fontsize=11, nodesep=0.35,
+         ranksep=0.32, pad=0.3, labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+         fillcolor="#ffffff", color="#555555"];
+  edge  [fontname="Helvetica", fontsize=9, penwidth=2];
+
+  // frame around the whole drawing, with the title as its label
+  subgraph cluster_all {
+    label=<<b>Capture points (deploy/examples/capture)</b><br/><br/>underlay (node IP:17700) and overlay (pod IP:17700) leave the node the same way: br-ex, NIC<br/><br/>>; labelloc=t;
+    style="rounded"; color="#999999"; penwidth=1.5; margin=16;
+
+    subgraph cluster_src {
+      label=<<b>Source node</b>>; labeljust=l; style="rounded,filled"; fillcolor="#f4f6fa"; color="#666666";
+      u_run   [group=u, label="run\nhostNetwork pod\n(underlay)"];
+      o_run   [group=o, label="run\npod (overlay)"];
+      o_sveth [group=o, label="veth"];
+      o_sbrint [group=o, label="br-int (OVS)\nGeneve encap"];
+      s_brex  [group=m, label="br-ex (OVS)"];
+      s_nic   [group=m, label="NIC (VF)\nuplink: physical\nport of br-ex"];
+    }
+
+    below [group=m, label="below the nodes\nhypervisors / NIC hardware / fabric\n(no capture from the cluster)",
+           style="rounded,dashed", fillcolor="#eeeeee", color="#888888"];
+
+    subgraph cluster_dst {
+      label=<<b>Destination node</b>>; labeljust=l; style="rounded,filled"; fillcolor="#f4f6fa"; color="#666666";
+      d_nic    [group=m, label="NIC (VF)"];
+      d_brex   [group=m, label="br-ex (OVS)"];
+      o_dbrint [group=o, label="br-int (OVS)\nGeneve decap"];
+      o_dveth  [group=o, label="veth"];
+      u_lis    [group=u, label="listen\nhostNetwork pod\n:17700 (underlay)"];
+      o_lis    [group=o, label="listen\npod :17700 (overlay)"];
+    }
+
+    // underlay (green), overlay (blue), shared (grey)
+    u_run -> s_brex [color="#3f8f4f"];
+    o_run -> o_sveth -> o_sbrint [color="#4a78b5"];
+    o_sbrint -> s_brex [color="#4a78b5", label=" UDP 6081", fontcolor="#4a78b5"];
+    s_brex -> s_nic -> below -> d_nic -> d_brex [color="#555555", penwidth=3];
+    d_brex -> u_lis [color="#3f8f4f"];
+    d_brex -> o_dbrint [color="#4a78b5", label=" UDP 6081", fontcolor="#4a78b5"];
+    o_dbrint -> o_dveth -> o_lis [color="#4a78b5"];
+
+    {rank=same; u_run; o_run}
+    {rank=same; u_lis; o_lis}
+
+    // capture points
+    node [shape=note, style=filled, fillcolor="#fde8e8", color="#c0392b", fontsize=9, group=""];
+    c_spod  [label="pcap any\n(pod side, overlay)"];
+    c_sbrex [label="pcap br-ex"];
+    c_snic  [label="pcap NIC   = A\n(+ pcap uplink)"];
+    c_dnic  [label="pcap NIC   = B\n(+ pcap uplink)"];
+    c_dbrex [label="pcap br-ex"];
+    c_dpod  [label="pcap any\n(pod side, overlay)"];
+
+    edge [style=dashed, arrowhead=none, color="#c0392b", penwidth=1, label=""];
+    c_spod -> o_sveth; c_sbrex -> s_brex; c_snic -> s_nic;
+    c_dnic -> d_nic; c_dbrex -> d_brex; c_dpod -> o_dveth;
+
+    {rank=same; s_brex; c_sbrex}
+    {rank=same; s_nic; c_snic}
+    {rank=same; d_nic; c_dnic}
+    {rank=same; d_brex; c_dbrex}
+    {rank=same; o_dveth; c_dpod}
+
+    legend [fixedsize=true, width=5.0, height=0.2, shape=plaintext, style="", fillcolor="",
+            color="", fontsize=9, group="", label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#999999">
+        <tr><td colspan="2" align="left"><b>Per connect: SYN → SYN-ACK in one pcap</b><br/>(one file each, no clock sync needed)</td></tr>
+        <tr><td align="left">A = source NIC</td><td align="left">round trip incl. destination node</td></tr>
+        <tr><td align="left">B = destination NIC</td><td align="left">destination node only</td></tr>
+        <tr><td align="left"><b>A − B</b></td><td align="left"><b>outside both nodes</b></td></tr>
+        <tr><td align="left">br-ex − A (source)</td><td align="left">source node: br-ex ↔ NIC</td></tr>
+        <tr><td align="left">B − br-ex (destination)</td><td align="left">destination node: NIC ↔ br-ex</td></tr>
+        <tr><td colspan="2" align="left"><font color="#3f8f4f"><b>green</b></font> underlay   <font color="#4a78b5"><b>blue</b></font> overlay   <font color="#555555"><b>grey</b></font> both</td></tr>
+      </table>>];
+    {rank=same; o_sveth; c_spod; legend}
+    c_spod -> legend [style=invis, minlen=2];
+    u_lis -> o_lis [style=invis];
+  }
+}

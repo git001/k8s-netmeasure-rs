@@ -26,3 +26,8 @@ rustc-ice-*.txt
 # Confidential local context, never commit
 /local/
 *.local.md
+
+# deploy/examples/capture: cached ovnkube-trace binary and capture output (pcaps hold
+# node and pod addresses)
+/deploy/examples/capture/.ovnkube-trace
+capture-[0-9]*T[0-9]*Z/

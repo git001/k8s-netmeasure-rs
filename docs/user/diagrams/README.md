@@ -19,3 +19,4 @@ for f in docs/user/diagrams/*.dot; do dot -Tsvg "$f" -o "${f%.dot}.svg"; done
 | [node-listener.dot](node-listener.dot) | overlay measurement with a node listener (`--node-context-from`) |
 | [deployment.dot](deployment.dot) | example manifests: overlay above underlay, measured paths and control requests between nodes |
 | [threads.dot](threads.dot) | threads of `run` and `listen` and how signals are handled |
+| [capture-points.dot](capture-points.dot) | `deploy/examples/capture`: capture points on both nodes, A, B and A − B |

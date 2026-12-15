@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `deploy/examples/capture/` (OVN-Kubernetes clusters): `capture.sh` captures packets
+  on several nodes at once while a mesh round runs, in one privileged pod per node
+  with `NODES` and `TOLERATIONS` like `mesh.sh`. It captures the NIC (VF), the uplink,
+  `br-ex` and the pod side, and records `uname`, `ethtool -i/-g/-l/-c`, NIC counters
+  before and after, `ovs-vsctl show`, `ofproto/trace`, and `ovnkube-trace` for every
+  node pair (from a pod that the listen NetworkPolicy admits). Ctrl-C stops early and
+  still fetches; `fetch` recovers files an aborted run left on the nodes.
+  `pcap_slowest.py` (Python 3.9+, standard library only) times every connect at both
+  ends: A at the source NIC, B at the destination NIC, and A − B outside both nodes,
+  without clock synchronisation. It reports per direction and path, lists the slowest
+  connects with their tuple, and writes a CSV. README, a section in the user guide and
+  the diagram `capture-points`.
+
 - NIC driver info and channels (milestone 6): per physical interface the driver
   version, firmware and bus address (`ETHTOOL_GDRVINFO`) and the channel counts,
   current and maximum (`ETHTOOL_GCHANNELS`), in the node context and the NIC path

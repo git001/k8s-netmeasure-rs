@@ -7,7 +7,7 @@ families, kernels or drivers. The design and its reasoning are in
 
 **State:** this guide describes what is built today. `selftest`, `probe`, `listen` and
 `run` are usable, including `--node-context-from` (NIC context for overlay pods), and
-example manifests and the mesh script are in
+example manifests, the mesh script and the capture script are in
 [deploy/examples/](../../deploy/examples/README.md). `report` compares before and after
 in the sequential design; the concurrent design and JSON output are marked *follows*.
 
