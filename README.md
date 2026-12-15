@@ -56,6 +56,10 @@ What `k8s-netmeasure` does differently:
 It is not a monitoring system (metrics follow in a later phase), not a throughput
 benchmark, and it does not measure latency on established connections.
 
+A worked example, from the investigation the tool was written for — two Azure node
+types compared, before/after tests and packet captures on both ends:
+[mlx5 vs MANA on Azure: Where the TCP Connect Time Goes](https://blog.none.at/blog/2026/2026-12-15-mlx5-vs-mana-connect-latency/).
+
 ## Subcommands so far
 
 > [!WARNING]

@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- README and the capture README link a worked example: the blog post "mlx5 vs MANA on
+  Azure: Where the TCP Connect Time Goes".
+
 - `deploy/examples/capture/` (OVN-Kubernetes clusters): `capture.sh` captures packets
   on several nodes at once while a mesh round runs, in one privileged pod per node
   with `NODES` and `TOLERATIONS` like `mesh.sh`. It captures the NIC (VF), the uplink,
@@ -139,6 +142,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cross-group correlation of the concurrent design as a pure computation.
 
 ### Changed
+
+- Capture docs (capture README, user guide, `pcap_slowest.py` help, diagram
+  `capture-points`): A − B is the time below the NIC capture points of both nodes,
+  which for VMs includes the guest drivers' queues and interrupt delivery, not only
+  the hypervisors and the fabric (`tcpdump` timestamps before the transmit ring and
+  after the receive interrupt).
 
 - `pin-project-lite` 0.2.17 → 0.2.19 in `Cargo.lock` (transitive via tokio, hyper,
   tracing): 0.2.17 was yanked, and `cargo audit --deny warnings` failed the `audit`

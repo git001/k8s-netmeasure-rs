@@ -5,12 +5,14 @@ k8s-netmeasure-rs measures how long a TCP connect takes. `capture.sh` and
 same connects:
 - inside the source node;
 - inside the destination node;
-- in between: for VMs, the hypervisors and the fabric.
+- below the NIC capture points of both nodes: for VMs, the guest drivers' queues and
+  interrupt delivery, the hypervisors, the NIC hardware and the fabric.
 
 `capture.sh` captures on the nodes while a [mesh](../mesh/README.md) round runs on the
 same nodes. `pcap_slowest.py` turns the pcaps into per-connect times and lists the
 slowest connects with their tuple and timestamp, ready for a support case with the
-platform provider.
+platform provider. A worked example with real results is in the blog post
+[mlx5 vs MANA on Azure: Where the TCP Connect Time Goes](https://blog.none.at/blog/2026/2026-12-15-mlx5-vs-mana-connect-latency/#where-the-time-goes-packet-captures).
 
 ![Capture points](../../docs/user/diagrams/capture-points.svg)
 
@@ -150,8 +152,13 @@ single file, so the nodes' clocks need not be synchronised.
 |---|---|---|
 | **A** | source NIC | the whole round trip, including the destination node |
 | **B** | destination NIC | the destination node only |
-| **A − B** | — | everything outside both nodes: for VMs, the hypervisors and the fabric |
+| **A − B** | — | everything below the NIC capture points of both nodes: for VMs, the guest drivers' queues and interrupt delivery, the hypervisors, the NIC hardware and the fabric |
 | `src_vm`, `dst_vm` | `br-ex` and NIC | the time between `br-ex` and the NIC on each side |
+
+`tcpdump` on the NIC sees an outgoing packet before the driver puts it on the transmit
+ring, and an incoming one only after the interrupt and the driver's receive processing,
+with software timestamps. A capture inside a VM therefore cannot separate the guest
+driver and interrupt delivery from the host.
 
 Output:
 - per direction and path, p50 / p90 / p99 / max of each value;

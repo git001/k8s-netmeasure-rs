@@ -207,25 +207,26 @@
 <!-- legend -->
 <g id="node20" class="node">
 <title>legend</title>
-<polygon fill="none" stroke="#999999" points="526.5,-639 526.5,-768.5 789.5,-768.5 789.5,-639 526.5,-639"/>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-756.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00">Per connect: SYN → SYN&#45;ACK in one pcap</text>
-<text xml:space="preserve" text-anchor="start" x="550.38" y="-747.95" font-family="Helvetica,sans-Serif" font-size="9.00">(one file each, no clock sync needed)</text>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-731.5" font-family="Helvetica,sans-Serif" font-size="9.00">A = source NIC</text>
-<text xml:space="preserve" text-anchor="start" x="639.25" y="-731.5" font-family="Helvetica,sans-Serif" font-size="9.00">round trip incl. destination node</text>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-714.25" font-family="Helvetica,sans-Serif" font-size="9.00">B = destination NIC</text>
-<text xml:space="preserve" text-anchor="start" x="639.25" y="-714.25" font-family="Helvetica,sans-Serif" font-size="9.00">destination node only</text>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-698.45" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00">A − B</text>
-<text xml:space="preserve" text-anchor="start" x="639.25" y="-698.45" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00">outside both nodes</text>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-679.75" font-family="Helvetica,sans-Serif" font-size="9.00">br&#45;ex − A (source)</text>
-<text xml:space="preserve" text-anchor="start" x="639.25" y="-679.75" font-family="Helvetica,sans-Serif" font-size="9.00">source node: br&#45;ex ↔ NIC</text>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-662.5" font-family="Helvetica,sans-Serif" font-size="9.00">B − br&#45;ex (destination)</text>
-<text xml:space="preserve" text-anchor="start" x="639.25" y="-662.5" font-family="Helvetica,sans-Serif" font-size="9.00">destination node: NIC ↔ br&#45;ex</text>
-<text xml:space="preserve" text-anchor="start" x="530.5" y="-646.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#3f8f4f">green</text>
-<text xml:space="preserve" text-anchor="start" x="560.5" y="-646.7" font-family="Helvetica,sans-Serif" font-size="9.00"> underlay &#160;&#160;</text>
-<text xml:space="preserve" text-anchor="start" x="612.25" y="-646.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#4a78b5">blue</text>
-<text xml:space="preserve" text-anchor="start" x="634.75" y="-646.7" font-family="Helvetica,sans-Serif" font-size="9.00"> overlay &#160;&#160;</text>
-<text xml:space="preserve" text-anchor="start" x="679" y="-646.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#555555">grey</text>
-<text xml:space="preserve" text-anchor="start" x="702.25" y="-646.7" font-family="Helvetica,sans-Serif" font-size="9.00"> both</text>
+<polygon fill="none" stroke="#999999" points="522,-635.62 522,-771.88 794,-771.88 794,-635.62 522,-635.62"/>
+<text xml:space="preserve" text-anchor="start" x="526" y="-760.33" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00">Per connect: SYN → SYN&#45;ACK in one pcap</text>
+<text xml:space="preserve" text-anchor="start" x="545.88" y="-751.33" font-family="Helvetica,sans-Serif" font-size="9.00">(one file each, no clock sync needed)</text>
+<text xml:space="preserve" text-anchor="start" x="526" y="-734.88" font-family="Helvetica,sans-Serif" font-size="9.00">A = source NIC</text>
+<text xml:space="preserve" text-anchor="start" x="634.75" y="-734.88" font-family="Helvetica,sans-Serif" font-size="9.00">round trip incl. destination node</text>
+<text xml:space="preserve" text-anchor="start" x="526" y="-717.62" font-family="Helvetica,sans-Serif" font-size="9.00">B = destination NIC</text>
+<text xml:space="preserve" text-anchor="start" x="634.75" y="-717.62" font-family="Helvetica,sans-Serif" font-size="9.00">destination node only</text>
+<text xml:space="preserve" text-anchor="start" x="526" y="-698.45" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00">A − B</text>
+<text xml:space="preserve" text-anchor="start" x="634.75" y="-701.83" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00">below both NIC capture points</text>
+<text xml:space="preserve" text-anchor="start" x="634.75" y="-692.83" font-family="Helvetica,sans-Serif" font-size="9.00">(guest driver, host, fabric)</text>
+<text xml:space="preserve" text-anchor="start" x="526" y="-676.38" font-family="Helvetica,sans-Serif" font-size="9.00">br&#45;ex − A (source)</text>
+<text xml:space="preserve" text-anchor="start" x="634.75" y="-676.38" font-family="Helvetica,sans-Serif" font-size="9.00">source node: br&#45;ex ↔ NIC</text>
+<text xml:space="preserve" text-anchor="start" x="526" y="-659.12" font-family="Helvetica,sans-Serif" font-size="9.00">B − br&#45;ex (destination)</text>
+<text xml:space="preserve" text-anchor="start" x="634.75" y="-659.12" font-family="Helvetica,sans-Serif" font-size="9.00">destination node: NIC ↔ br&#45;ex</text>
+<text xml:space="preserve" text-anchor="start" x="526" y="-643.33" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#3f8f4f">green</text>
+<text xml:space="preserve" text-anchor="start" x="556" y="-643.33" font-family="Helvetica,sans-Serif" font-size="9.00"> underlay &#160;&#160;</text>
+<text xml:space="preserve" text-anchor="start" x="607.75" y="-643.33" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#4a78b5">blue</text>
+<text xml:space="preserve" text-anchor="start" x="630.25" y="-643.33" font-family="Helvetica,sans-Serif" font-size="9.00"> overlay &#160;&#160;</text>
+<text xml:space="preserve" text-anchor="start" x="674.5" y="-643.33" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#555555">grey</text>
+<text xml:space="preserve" text-anchor="start" x="697.75" y="-643.33" font-family="Helvetica,sans-Serif" font-size="9.00"> both</text>
 </g>
 <!-- c_spod&#45;&gt;legend -->
 <!-- c_sbrex -->

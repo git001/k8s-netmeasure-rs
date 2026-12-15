@@ -11,7 +11,8 @@ ip:port + client ISN, the same on both nodes) and per file: first SYN -> first S
   --at auto (default): A/B on the NIC (VF) pcaps, on br-ex if a node has none.
   A    = SYN -> SYN-ACK at the source NIC      (round trip incl. the destination node)
   B    = SYN -> SYN-ACK at the destination NIC (destination node only)
-  A-B  = outside both nodes: for VMs the hypervisors and the fabric (no clock sync needed)
+  A-B  = below the NIC capture points of both nodes: guest driver queues and interrupt
+         delivery, hypervisors, NIC hardware, fabric (no clock sync needed)
   src_vm = source br-ex delta - A,  dst_vm = B - destination br-ex delta  (if captured)
   slow   = seen on the uplink but not on the VF of that node: slow path. A synthetic
            (paravirtual) uplink with the VF enslaved also sees all VF packets, so only

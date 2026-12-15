@@ -183,8 +183,11 @@ times every connect at both ends:
 
 - A: SYN → SYN-ACK at the source NIC;
 - B: the same at the destination NIC;
-- A − B: the time spent outside both nodes. For VMs that is the hypervisors and the
-  fabric.
+- A − B: the time spent below the NIC capture points of both nodes. For VMs that is
+  the guest drivers' queues and interrupt delivery, the hypervisors, the NIC hardware
+  and the fabric: `tcpdump` timestamps an outgoing packet before the driver's transmit
+  ring and an incoming one after the interrupt, so a capture inside a VM cannot
+  separate the guest driver from the host.
 
 A and B each come from a single file, so the nodes' clocks need not be synchronised.
 The script also lists the slowest connects with their tuple and timestamp, which is

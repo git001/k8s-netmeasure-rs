@@ -1,6 +1,6 @@
 // Capture points of deploy/examples/capture: underlay and overlay side by side, both
 // leave the source node through br-ex and the NIC. A and B are SYN -> SYN-ACK times
-// at the NIC of the source and the destination node; A - B is outside both nodes.
+// at the NIC of the source and the destination node; A - B is below both NIC capture points.
 digraph capture_points {
   graph [rankdir=TB, newrank=true, fontname="Helvetica", fontsize=11, nodesep=0.35,
          ranksep=0.32, pad=0.3, labelloc=t];
@@ -73,7 +73,7 @@ digraph capture_points {
         <tr><td colspan="2" align="left"><b>Per connect: SYN → SYN-ACK in one pcap</b><br/>(one file each, no clock sync needed)</td></tr>
         <tr><td align="left">A = source NIC</td><td align="left">round trip incl. destination node</td></tr>
         <tr><td align="left">B = destination NIC</td><td align="left">destination node only</td></tr>
-        <tr><td align="left"><b>A − B</b></td><td align="left"><b>outside both nodes</b></td></tr>
+        <tr><td align="left"><b>A − B</b></td><td align="left"><b>below both NIC capture points</b><br align="left"/>(guest driver, host, fabric)<br align="left"/></td></tr>
         <tr><td align="left">br-ex − A (source)</td><td align="left">source node: br-ex ↔ NIC</td></tr>
         <tr><td align="left">B − br-ex (destination)</td><td align="left">destination node: NIC ↔ br-ex</td></tr>
         <tr><td colspan="2" align="left"><font color="#3f8f4f"><b>green</b></font> underlay   <font color="#4a78b5"><b>blue</b></font> overlay   <font color="#555555"><b>grey</b></font> both</td></tr>
